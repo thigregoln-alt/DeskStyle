@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8: ja vem dentro do Windows 10 e 11. Assim o Aro.exe so leva
+         o codigo do Aro (centenas de KB) e continua a nao precisar de instalar nada. -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- corre em 64 bits num Windows de 64 bits -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Recursos\aro.ico</ApplicationIcon>
+    <AssemblyName>Aro</AssemblyName>
+    <RootNamespace>Aro</RootNamespace>
+    <!-- o Main esta no Programa.cs (e nao no que o WPF cria sozinho) -->
+    <StartupObject>Aro.Programa</StartupObject>
+    <Product>Aro</Product>
+    <Description>Alt-tab radial com vidro</Description>
+    <!-- O ultimo numero e posto pelo GitHub (cresce a cada compilacao). E por ele que o Aro
+         sabe que ha uma versao mais nova. Compilado no PC fica 0. -->
+    <NumeroCompilacao Condition="'$(NumeroCompilacao)' == ''">0</NumeroCompilacao>
+    <Version>2.4.0.$(NumeroCompilacao)</Version>
+    <!-- so o Aro.exe, sem ficheiros extra ao lado -->
+    <DebugType>none</DebugType>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- deixa compilar para o .NET Framework 4.8 sem instalar nada a mais -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- as APIs do Windows (para saber a musica que esta a tocar). So servem para compilar:
+         no PC elas ja vem com o Windows -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Vidro\Vidro.hlsl" LogicalName="Aro.Vidro.hlsl" />
+    <EmbeddedResource Include="Vidro\Barra.hlsl" LogicalName="Aro.Barra.hlsl" />
+    <Resource Include="Recursos\aro.ico" />
+  </ItemGroup>
+
+</Project>

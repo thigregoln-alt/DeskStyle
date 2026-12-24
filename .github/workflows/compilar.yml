@@ -1,0 +1,82 @@
+# Compila o Aro num Windows do GitHub e gera o Aro.exe para descarregar
+# (separador "Actions" do repositorio -> ultima execucao -> "Artifacts").
+name: Compilar Aro
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Buscar o codigo
+        uses: actions/checkout@v4
+
+      # O MSBuild do Visual Studio (ja vem instalado no Windows do GitHub)
+      - name: Preparar o MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      # .NET Framework 4.8: ja vem dentro do Windows 10 e 11, por isso o Aro.exe
+      # so leva o codigo do Aro (centenas de KB) e nao precisa de instalar nada
+      - name: Compilar
+        # (o numero cresce a cada compilacao: e por ele que o Aro sabe que ha uma versao mais nova)
+        run: msbuild Aro/Aro.csproj -restore -p:Configuration=Release -p:NumeroCompilacao=${{ github.run_number }} -v:minimal
+
+      - name: Juntar o Aro.exe
+        shell: bash
+        run: |
+          mkdir -p publicar
+          cp Aro/bin/Release/net48/Aro.exe publicar/Aro.exe
+          ls -la publicar
+
+      - name: Guardar o Aro.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aro
+          path: publicar/Aro.exe
+
+      # Poe o Aro.exe na pagina "Releases" do repositorio (download direto)
+      - name: Publicar em Releases (versao de teste)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete teste --yes --cleanup-tag || true
+          gh release create teste publicar/Aro.exe --prerelease --target "${{ github.sha }}" \
+            --title "Aro (versao de teste)" \
+            --notes "Compilado automaticamente a partir de ${{ github.ref_name }} (${{ github.sha }}). Descarrega o Aro.exe e abre. Nao precisa de instalar nada (usa o .NET Framework 4.8, que ja vem com o Windows 10 e 11)."
+
+      # A versao que o Aro vai buscar para se atualizar sozinho (ver Atualizador.cs).
+      # So a branch main chega aos PCs.
+      - name: Publicar a atualizacao
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd publicar
+          versao=$(powershell -NoProfile -Command "[Reflection.AssemblyName]::GetAssemblyName((Resolve-Path 'Aro.exe').Path).Version.ToString()" | tr -d '\r')
+          printf '%s\n%s\n' "$versao" "$(sha256sum Aro.exe | cut -d ' ' -f 1)" > versao.txt
+          cat versao.txt
+          gh release view atual > /dev/null 2>&1 || gh release create atual --title "Aro" \
+            --notes "A versao mais recente do Aro. Descarrega o Aro.exe e abre: a partir dai atualiza-se sozinho."
+          # o versao.txt vai no fim: so se anuncia a versao quando o exe ja la esta
+          gh release upload atual Aro.exe --clobber
+          gh release upload atual versao.txt --clobber
+
+      # Guarda o Aro.exe numa branch "exe" (da para o buscar so com git)
+      - name: Guardar o exe na branch exe
+        shell: bash
+        run: |
+          mkdir saida && cp publicar/Aro.exe saida/
+          cd saida
+          git init -q -b exe
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add Aro.exe
+          git commit -q -m "Aro.exe compilado de ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" exe

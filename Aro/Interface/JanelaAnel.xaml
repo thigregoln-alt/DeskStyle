@@ -1,0 +1,24 @@
+<Window x:Class="Aro.Interface.JanelaAnel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Aro"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        Background="Black"
+        Left="0" Top="0" Width="1" Height="1"
+        FocusVisualStyle="{x:Null}">
+
+    <!--
+        A janela ocupa o monitor inteiro e mostra uma "foto" do ecra (imagemFundo),
+        por isso parece transparente. Por cima fica o Canvas "raiz", onde se desenha
+        o anel, as previsoes, a pesquisa, etc. (tudo criado no codigo).
+    -->
+    <Grid x:Name="raizJanela">
+        <Image x:Name="imagemFundo" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+        <Rectangle x:Name="escurecer" Fill="Black" Opacity="0" IsHitTestVisible="False" />
+        <Canvas x:Name="raiz" Background="Transparent" />
+    </Grid>
+</Window>

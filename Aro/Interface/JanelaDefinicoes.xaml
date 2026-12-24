@@ -1,0 +1,593 @@
+<Window x:Class="Aro.Interface.JanelaDefinicoes"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Aro"
+        Width="960" Height="660" MinWidth="840" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF101217"
+        FontFamily="{StaticResource FonteTexto}"
+        Foreground="{StaticResource CorTexto}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="236" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ Navegacao (esquerda) ============ -->
+        <Border Grid.Column="0" Background="#08FFFFFF" BorderBrush="#10FFFFFF" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <!-- logotipo -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="22,24,0,26">
+                    <Image x:Name="imagemLogo" Width="34" Height="34" Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Aro" FontFamily="{StaticResource FonteTitulo}" FontSize="21" FontWeight="SemiBold" />
+                        <TextBlock Text="Alt-tab em anel" FontSize="12" Foreground="{StaticResource CorTextoSuave}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- experimentar (em baixo) -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="16,0,16,20">
+                    <Button x:Name="botaoTestar" Style="{StaticResource BotaoPrincipal}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE768;" FontFamily="{StaticResource FonteIcones}" FontSize="13" VerticalAlignment="Center" Margin="0,1,9,0" />
+                            <TextBlock Text="Experimentar o anel" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                        <TextBlock Text="ou carrega em" FontSize="12" Foreground="{StaticResource CorTextoSuave}" VerticalAlignment="Center" />
+                        <Border Style="{StaticResource Tecla}" Margin="6,0,0,0">
+                            <TextBlock x:Name="textoAtalho" Style="{StaticResource TextoTecla}" Text="Alt + Q" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- paginas -->
+                <StackPanel>
+                    <RadioButton x:Name="navAparencia" Style="{StaticResource ItemNavegacao}" Tag="&#xE790;" Content="Aparência" IsChecked="True" />
+                    <RadioButton x:Name="navAtalho" Style="{StaticResource ItemNavegacao}" Tag="&#xE765;" Content="Atalho" />
+                    <RadioButton x:Name="navComportamento" Style="{StaticResource ItemNavegacao}" Tag="&#xE713;" Content="Comportamento" />
+                    <RadioButton x:Name="navBarra" Style="{StaticResource ItemNavegacao}" Tag="&#xE75B;" Content="Barra de tarefas" />
+                    <RadioButton x:Name="navSobre" Style="{StaticResource ItemNavegacao}" Tag="&#xE946;" Content="Sobre" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ============ Paginas (direita) ============ -->
+        <Grid Grid.Column="1">
+            <Grid.Resources>
+                <Style TargetType="ScrollBar" BasedOn="{StaticResource BarraFina}" />
+            </Grid.Resources>
+
+            <!-- ===== Aparencia ===== -->
+            <ScrollViewer x:Name="paginaAparencia" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="30,26,26,16">
+                    <TextBlock Style="{StaticResource TituloPagina}" Text="Aparência" />
+                    <TextBlock Style="{StaticResource DescricaoPagina}" Text="Como o anel fica no ecrã. O que mudares aparece logo aqui em baixo." />
+
+                    <!-- pre-visualizacao ao vivo -->
+                    <Border x:Name="caixaPrevia" Height="280" CornerRadius="16" Background="#FF0C1020" ClipToBounds="True" Margin="0,0,0,22"
+                            BorderBrush="#18FFFFFF" BorderThickness="1">
+                        <Grid>
+                            <Canvas x:Name="telaPrevia" ClipToBounds="True" Background="Transparent" />
+                            <Border VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="14,0,0,14" CornerRadius="10"
+                                    Background="#A0101422" Padding="11,5,12,6" IsHitTestVisible="False">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE962;" FontFamily="{StaticResource FonteIcones}" FontSize="12" VerticalAlignment="Center" Margin="0,1,7,0" />
+                                    <TextBlock Text="Passa o rato ou usa a roda" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource TituloGrupo}" Text="Anel" />
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE740;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Tamanho" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="O tamanho do anel no ecrã" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Slider x:Name="sliderTamanho" Style="{StaticResource SliderAro}" Minimum="0.6" Maximum="2" SmallChange="0.05" LargeChange="0.1" />
+                                    <TextBlock x:Name="valorTamanho" Style="{StaticResource Valor}" />
+                                </StackPanel>
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE81E;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Flexibilidade" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Quanto o vidro estica para o lado da app escolhida" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Slider x:Name="sliderFlex" Style="{StaticResource SliderAro}" Minimum="0" Maximum="2" SmallChange="0.05" LargeChange="0.1" />
+                                    <TextBlock x:Name="valorFlex" Style="{StaticResource Valor}" />
+                                </StackPanel>
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE790;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Vidro" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Transparente ou mais escuro" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <RadioButton x:Name="vidroClaro" Style="{StaticResource EscolhaImagem}" GroupName="vidro">
+                                        <StackPanel>
+                                            <Grid Width="84" Height="44">
+                                                <Border CornerRadius="8">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="#FF2B6CB0" Offset="0" />
+                                                            <GradientStop Color="#FF9F7AEA" Offset="0.6" />
+                                                            <GradientStop Color="#FFF6AD55" Offset="1" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                                <Ellipse Width="34" Height="34" Stroke="#A6FFFFFF" StrokeThickness="8" />
+                                                <Ellipse Width="34" Height="34" Stroke="#FFFFFFFF" StrokeThickness="1" Opacity="0.9" />
+                                            </Grid>
+                                            <TextBlock Text="Claro" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                        </StackPanel>
+                                    </RadioButton>
+                                    <RadioButton x:Name="vidroEscuro" Style="{StaticResource EscolhaImagem}" GroupName="vidro">
+                                        <StackPanel>
+                                            <Grid Width="84" Height="44">
+                                                <Border CornerRadius="8">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="#FF2B6CB0" Offset="0" />
+                                                            <GradientStop Color="#FF9F7AEA" Offset="0.6" />
+                                                            <GradientStop Color="#FFF6AD55" Offset="1" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                                <Ellipse Width="34" Height="34" Stroke="#C0161A24" StrokeThickness="8" />
+                                                <Ellipse Width="34" Height="34" Stroke="#80FFFFFF" StrokeThickness="1" />
+                                            </Grid>
+                                            <TextBlock Text="Fumado" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                        </StackPanel>
+                                    </RadioButton>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource TituloGrupo}" Text="Efeito de vidro" />
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE706;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Reflexos e brilho" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="A luz nas bordas do vidro" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Slider x:Name="sliderBrilho" Style="{StaticResource SliderAro}" Minimum="0" Maximum="1.5" SmallChange="0.05" LargeChange="0.1" />
+                                    <TextBlock x:Name="valorBrilho" Style="{StaticResource Valor}" />
+                                </StackPanel>
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE7B3;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Desfoque" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="O que está por trás fica mais ou menos nítido" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Slider x:Name="sliderDesfoque" Style="{StaticResource SliderAro}" Minimum="0" Maximum="30" SmallChange="1" LargeChange="4" />
+                                    <TextBlock x:Name="valorDesfoque" Style="{StaticResource Valor}" />
+                                </StackPanel>
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE71E;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Refração" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Quanto o vidro entorta o que está por trás (efeito lente)" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Slider x:Name="sliderRefracao" Style="{StaticResource SliderAro}" Minimum="0" Maximum="50" SmallChange="1" LargeChange="5" />
+                                    <TextBlock x:Name="valorRefracao" Style="{StaticResource Valor}" />
+                                </StackPanel>
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE708;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Escurecer o ecrã" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Escurece o resto do ecrã enquanto o anel está aberto" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Slider x:Name="sliderEscurecer" Style="{StaticResource SliderAro}" Minimum="0" Maximum="0.5" SmallChange="0.02" LargeChange="0.1" />
+                                    <TextBlock x:Name="valorEscurecer" Style="{StaticResource Valor}" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock x:Name="textoEstadoVidro" Style="{StaticResource TextoSuave}" Margin="64,0,18,14" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource TituloGrupo}" Text="Animações" />
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE945;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Animações" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Desligadas, tudo aparece e muda de uma vez" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkAnimacoes" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE916;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Velocidade" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Mais alto = mais rápido" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Slider x:Name="sliderVelocidade" Style="{StaticResource SliderAro}" Minimum="0.5" Maximum="2" SmallChange="0.1" LargeChange="0.25" />
+                                    <TextBlock x:Name="valorVelocidade" Style="{StaticResource Valor}" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Atalho ===== -->
+            <ScrollViewer x:Name="paginaAtalho" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <StackPanel Margin="30,26,26,16">
+                    <TextBlock Style="{StaticResource TituloPagina}" Text="Atalho" />
+                    <TextBlock Style="{StaticResource DescricaoPagina}" Text="As teclas que abrem o anel." />
+
+                    <RadioButton x:Name="atalhoAltQ" Style="{StaticResource OpcaoAtalho}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Alt" /></Border>
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Q" /></Border>
+                            </StackPanel>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Alt + Q" FontWeight="SemiBold" />
+                                    <Border Style="{StaticResource Etiqueta}"><TextBlock Text="Recomendado" FontSize="11" Foreground="#FF7DD3FC" /></Border>
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource TextoSuave}" Margin="0,3,0,0"
+                                           Text="Como o Alt + Tab: segura o Alt e carrega no Q para passar de app (Shift + Q volta). Soltar o Alt abre." />
+                            </StackPanel>
+                        </DockPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="atalhoAltTab" Style="{StaticResource OpcaoAtalho}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Alt" /></Border>
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Tab" /></Border>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Alt + Tab" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource TextoSuave}" Margin="0,3,0,0"
+                                           Text="Igual ao Alt + Q, mas no lugar do Alt + Tab do Windows." />
+                            </StackPanel>
+                        </DockPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="atalhoCtrlAlt" Style="{StaticResource OpcaoAtalho}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Ctrl" /></Border>
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Alt" /></Border>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Ctrl + Alt" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource TextoSuave}" Margin="0,3,0,0"
+                                           Text="Segura as duas teclas, aponta com o rato para uma app e solta. Se soltares sem escolher nada, o anel fica aberto para usares com cliques." />
+                            </StackPanel>
+                        </DockPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="atalhoCtrlWin" Style="{StaticResource OpcaoAtalho}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Ctrl" /></Border>
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Win" /></Border>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Ctrl + Win" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource TextoSuave}" Margin="0,3,0,0" Text="Como o Ctrl + Alt, com a tecla do Windows." />
+                            </StackPanel>
+                        </DockPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="atalhoCtrlShift" Style="{StaticResource OpcaoAtalho}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Ctrl" /></Border>
+                                <Border Style="{StaticResource Tecla}"><TextBlock Style="{StaticResource TextoTecla}" Text="Shift" /></Border>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Ctrl + Shift" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource TextoSuave}" Margin="0,3,0,0" Text="Como o Ctrl + Alt, com o Shift." />
+                            </StackPanel>
+                        </DockPanel>
+                    </RadioButton>
+
+                    <Border Style="{StaticResource Cartao}" Margin="0,10,0,18">
+                        <Grid Style="{StaticResource Linha}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE916;" /></Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Esperar antes de abrir" />
+                                <TextBlock Style="{StaticResource TextoSuave}" Text="Só nos atalhos com Ctrl. Evita que o anel apareça quando usas atalhos de outras apps (ex.: Ctrl + Shift + Esc)." />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Slider x:Name="sliderAtraso" Style="{StaticResource SliderAro}" Width="150" Minimum="0" Maximum="400" SmallChange="10" LargeChange="50" />
+                                <TextBlock x:Name="valorAtraso" Style="{StaticResource Valor}" Width="62" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource TituloGrupo}" Text="Com o anel aberto" />
+                    <Border Style="{StaticResource Cartao}" Padding="18,12,18,12">
+                        <StackPanel x:Name="listaTeclas" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Comportamento ===== -->
+            <ScrollViewer x:Name="paginaComportamento" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <StackPanel Margin="30,26,26,16">
+                    <TextBlock Style="{StaticResource TituloPagina}" Text="Comportamento" />
+                    <TextBlock Style="{StaticResource DescricaoPagina}" Text="O que aparece à volta do anel e quando o Aro arranca." />
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE737;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Pré-visualização das janelas" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Mostra as janelas da app escolhida, para saberes qual é qual" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkPrevisoes" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE8D6;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Música a tocar" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Botões anterior / tocar / seguinte na barra por baixo do anel" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkMedia" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE7E8;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Iniciar com o Windows" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="O Aro liga-se sozinho quando entras no Windows" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkIniciar" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Barra de tarefas ===== -->
+            <ScrollViewer x:Name="paginaBarra" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <StackPanel Margin="30,26,26,16">
+                    <TextBlock Style="{StaticResource TituloPagina}" Text="Barra de tarefas" />
+                    <TextBlock Style="{StaticResource DescricaoPagina}" Text="Uma barra de vidro no fundo do ecrã, no lugar da do Windows. O vidro é o mesmo do anel: muda-se em Aparência." />
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE75B;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Barra de tarefas do Aro" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Ao desligar, a barra do Windows volta logo a aparecer" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkBarra" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE740;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Esconder com janelas maximizadas" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="A janela usa o ecrã todo. Encosta o rato ao fundo do ecrã para a barra voltar" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkBarraEsconder" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE8D6;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Música a tocar" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="A capa e o botão de pausa ao lado das apps" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkBarraMedia" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource TextoSuave}" TextWrapping="Wrap" Margin="4,12,4,0"
+                               Text="Botão direito numa app para a fixar ou desafixar. A barra não aparece em capturas de ecrã nem em gravações: é isso que deixa o vidro mostrar, ao vivo, o que está por trás." />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Sobre ===== -->
+            <ScrollViewer x:Name="paginaSobre" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <StackPanel Margin="30,26,26,16">
+                    <TextBlock Style="{StaticResource TituloPagina}" Text="Sobre" />
+                    <TextBlock Style="{StaticResource DescricaoPagina}" Text="O Aro é um seletor de janelas em forma de anel, com vidro líquido." />
+
+                    <Border Style="{StaticResource Cartao}" Padding="20,18,20,18">
+                        <StackPanel Orientation="Horizontal">
+                            <Image x:Name="imagemLogoGrande" Width="64" Height="64" Margin="0,0,18,0" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Aro" FontFamily="{StaticResource FonteTitulo}" FontSize="24" FontWeight="SemiBold" />
+                                <TextBlock x:Name="textoVersao" Style="{StaticResource TextoSuave}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE896;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Atualizações" />
+                                    <TextBlock x:Name="textoAtualizar" Style="{StaticResource TextoSuave}" Text="" />
+                                </StackPanel>
+                                <Button x:Name="botaoAtualizar" Grid.Column="2" Style="{StaticResource Botao}" Content="Procurar" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE895;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Atualizar sozinho" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="As versões novas chegam e instalam-se sem fazeres nada, com o PC parado" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkAtualizar" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE8A5;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Registo" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Ficheiro com o que o Aro fez e os erros que encontrou" />
+                                </StackPanel>
+                                <Button x:Name="botaoRegisto" Grid.Column="2" Style="{StaticResource Botao}" Content="Abrir" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE72C;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Repor as definições" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Volta tudo ao que vinha de origem (o atalho incluído)" />
+                                </StackPanel>
+                                <Button x:Name="botaoRepor" Grid.Column="2" Style="{StaticResource Botao}" Content="Repor" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE71B;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Código" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="O projeto no GitHub" />
+                                </StackPanel>
+                                <Button x:Name="botaoGitHub" Grid.Column="2" Style="{StaticResource Botao}" Content="Abrir" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
