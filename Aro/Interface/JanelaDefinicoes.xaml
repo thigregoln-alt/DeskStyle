@@ -48,6 +48,7 @@
                     <RadioButton x:Name="navAtalho" Style="{StaticResource ItemNavegacao}" Tag="&#xE765;" Content="Atalho" />
                     <RadioButton x:Name="navComportamento" Style="{StaticResource ItemNavegacao}" Tag="&#xE713;" Content="Comportamento" />
                     <RadioButton x:Name="navBarra" Style="{StaticResource ItemNavegacao}" Tag="&#xE75B;" Content="Barra de tarefas" />
+                    <RadioButton x:Name="navFundo" Style="{StaticResource ItemNavegacao}" Tag="&#xE714;" Content="Fundo animado" />
                     <RadioButton x:Name="navSobre" Style="{StaticResource ItemNavegacao}" Tag="&#xE946;" Content="Sobre" />
                 </StackPanel>
             </DockPanel>
@@ -490,6 +491,71 @@
                     </Border>
                     <TextBlock Style="{StaticResource TextoSuave}" TextWrapping="Wrap" Margin="4,12,4,0"
                                Text="Botão direito numa app para a fixar ou desafixar. A barra não aparece em capturas de ecrã nem em gravações: é isso que deixa o vidro mostrar, ao vivo, o que está por trás." />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Fundo animado ===== -->
+            <ScrollViewer x:Name="paginaFundo" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <StackPanel Margin="30,26,26,16">
+                    <TextBlock Style="{StaticResource TituloPagina}" Text="Fundo animado" />
+                    <TextBlock Style="{StaticResource DescricaoPagina}" Text="Um vídeo no lugar do papel de parede, atrás dos ícones e em todos os monitores." />
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE714;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Fundo animado" />
+                                    <TextBlock Style="{StaticResource TextoSuave}" Text="Ao desligar, volta logo o papel de parede do Windows" />
+                                </StackPanel>
+                                <CheckBox x:Name="checkFundo" Grid.Column="2" Style="{StaticResource Interruptor}" />
+                            </Grid>
+                            <Border Style="{StaticResource Separador}" />
+                            <Grid Style="{StaticResource Linha}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource CaixaIcone}"><TextBlock Style="{StaticResource GlifoLinha}" Text="&#xE946;" /></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource Rotulo}" Text="Estado" />
+                                    <TextBlock x:Name="textoFundo" Style="{StaticResource TextoSuave}" Text="" />
+                                </StackPanel>
+                                <Button x:Name="botaoFundoTentar" Grid.Column="2" Style="{StaticResource Botao}" Content="Tentar de novo" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource TituloGrupo}" Text="Vídeo" />
+                    <StackPanel Orientation="Horizontal" Margin="-8,0,0,0">
+                        <RadioButton x:Name="fundoBuraco" Style="{StaticResource EscolhaImagem}" GroupName="fundo">
+                            <StackPanel>
+                                <Border Width="272" Height="153" CornerRadius="8">
+                                    <Border.Background>
+                                        <ImageBrush ImageSource="pack://application:,,,/Recursos/buraco-negro.jpg" Stretch="UniformToFill" />
+                                    </Border.Background>
+                                </Border>
+                                <TextBlock Text="Buraco negro" HorizontalAlignment="Center" Margin="0,7,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="fundoMeu" Style="{StaticResource EscolhaImagem}" GroupName="fundo">
+                            <StackPanel>
+                                <Border Width="272" Height="153" CornerRadius="8" Background="#14FFFFFF">
+                                    <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource FonteIcones}" FontSize="34" Opacity="0.7"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock x:Name="textoFundoMeu" Text="Escolher um vídeo..." HorizontalAlignment="Center" Margin="0,7,0,0"
+                                           MaxWidth="260" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource TextoSuave}" TextWrapping="Wrap" Margin="4,14,4,0"
+                               Text="Toca sempre sem som. Pausa sozinho com uma janela maximizada ou um jogo à frente, com o ecrã desligado e com a poupança de bateria ligada." />
                 </StackPanel>
             </ScrollViewer>
 

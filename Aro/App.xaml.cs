@@ -6,6 +6,7 @@ using System.Windows.Interop;
 using System.Windows.Media.Effects;
 using System.Windows.Threading;
 using Aro.Barra;
+using Aro.Fundo;
 using Aro.Interface;
 using Aro.Janelas;
 using Aro.Media;
@@ -98,6 +99,7 @@ namespace Aro
             {
                 IconeBandeja.AtualizarTexto();
                 AplicarBarra();
+                FundoAnimado.Aplicar();
                 // mudou o atalho nas definicoes: desligar o antigo e ligar o novo
                 if (atalhoLigado != Definicoes.Atual.Atalho)
                 {
@@ -107,6 +109,7 @@ namespace Aro
             };
 
             AplicarBarra();
+            FundoAnimado.Iniciar();
 
             // ouvir pedidos de outra copia do Aro
             sinalAbrirDefinicoes = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\Aro_AbrirDefinicoes");
@@ -202,6 +205,16 @@ namespace Aro
         public static void MudarBarra(bool ligar)
         {
             Definicoes.Atual.BarraTarefas = ligar;
+            Definicoes.AvisarMudanca();
+            if (janelaDefinicoes != null)
+            {
+                janelaDefinicoes.CarregarValores();
+            }
+        }
+
+        public static void MudarFundo(bool ligar)
+        {
+            Definicoes.Atual.FundoAnimado = ligar;
             Definicoes.AvisarMudanca();
             if (janelaDefinicoes != null)
             {
@@ -362,6 +375,7 @@ namespace Aro
                 Registo.Erro(ex, "Sair (barra)");
                 BarraWindows.Mostrar();
             }
+            FundoAnimado.Parar();
             try
             {
                 Definicoes.Atual.Guardar();

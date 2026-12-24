@@ -24,7 +24,7 @@
     <!-- O ultimo numero e posto pelo GitHub (cresce a cada compilacao). E por ele que o Aro
          sabe que ha uma versao mais nova. Compilado no PC fica 0. -->
     <NumeroCompilacao Condition="'$(NumeroCompilacao)' == ''">0</NumeroCompilacao>
-    <Version>2.4.0.$(NumeroCompilacao)</Version>
+    <Version>2.5.0.$(NumeroCompilacao)</Version>
     <!-- so o Aro.exe, sem ficheiros extra ao lado -->
     <DebugType>none</DebugType>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
@@ -42,6 +42,7 @@
     <EmbeddedResource Include="Vidro\Vidro.hlsl" LogicalName="Aro.Vidro.hlsl" />
     <EmbeddedResource Include="Vidro\Barra.hlsl" LogicalName="Aro.Barra.hlsl" />
     <Resource Include="Recursos\aro.ico" />
+    <Resource Include="Recursos\buraco-negro.jpg" />
   </ItemGroup>
 
 </Project>

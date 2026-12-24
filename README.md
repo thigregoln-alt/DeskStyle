@@ -6,7 +6,7 @@ Carrega em **Alt + Q**: aparece no meio do ecrã um anel de vidro com as tuas ap
 
 O atalho pode ser mudado nas definições: **Alt + Q**, **Alt + Tab**, **Ctrl + Alt**, **Ctrl + Win** ou **Ctrl + Shift**.
 
-Traz também uma **barra de tarefas** própria, do mesmo vidro, no lugar da do Windows.
+Traz também uma **barra de tarefas** própria, do mesmo vidro, no lugar da do Windows, e um **fundo animado** na área de trabalho.
 
 ## O que faz
 
@@ -18,6 +18,7 @@ Traz também uma **barra de tarefas** própria, do mesmo vidro, no lugar da do W
 - **Fechar sem escolher**: Esc ou clicar fora.
 - **Barra por baixo do anel**: Pesquisar, Ferramentas, Personalizar e a música que está a tocar.
 - **Barra de tarefas de vidro**: curta, ao centro e colada ao fundo do ecrã. Tem o Iniciar, as apps (fixadas e abertas), a música, os ícones escondidos, a rede e o volume, a data e a hora e as notificações. O que está por trás passa pelo vidro ao vivo. Ao passar o rato, uma bolha de vidro desliza de item para item e aparece uma etiqueta por cima. Esconde-se com janelas maximizadas e volta quando encostas o rato ao fundo do ecrã.
+- **Fundo animado**: um buraco negro em 4K (ou um vídeo teu) atrás dos ícones, em todos os monitores. Toca sem som, na placa gráfica, e pausa sozinho quando não se vê: janela maximizada, jogo, ecrã desligado ou poupança de bateria.
 - **Pesquisa**: apps instaladas, janelas abertas, contas (`12*8+3`) e pesquisa na web.
 - **Ferramentas**: calculadora, relógio/temporizador, histórico da área de transferência, captura de ecrã, conta-gotas, lupa, microfone, emojis, gestor de tarefas, terminal, explorador, definições e bloquear o PC.
 - **Apps fixadas**: ficam sempre no mesmo sítio do anel, mesmo fechadas.
@@ -67,6 +68,7 @@ O Aro não tem janela principal: fica na bandeja do sistema (ao pé do relógio)
 | Fixar / desafixar app | Botão direito na app |
 | Fechar uma janela | Botão do meio no cartão dela |
 | Fixar / desafixar uma app na barra | Botão direito na app |
+| Ligar, desligar ou trocar o fundo animado | Definições, página **Fundo animado** (ou o ícone da bandeja, para ligar e desligar) |
 | Voltar à barra do Windows | Botão direito na barra, ou no ícone da bandeja, ou nas definições |
 
 ## Como funciona (por dentro)
@@ -91,6 +93,11 @@ Aro/
 │   ├── EstadoSistema.cs   rede, volume e bateria
 │   ├── EtiquetaBarra.cs   a etiqueta por cima do item com o rato
 │   └── MenuBarra.cs       os menus do botão direito
+├── Fundo/
+│   ├── FundoAnimado.cs    escolhe o vídeo e descarrega-o da primeira vez
+│   ├── LeitorFundo.cs     a janela atrás dos ícones e quando toca ou pausa
+│   ├── MotorVideo.cs      o leitor de vídeo do Windows (Media Foundation) na placa gráfica
+│   └── AreaTrabalho.cs    onde fica o papel de parede em cada versão do Windows
 ├── Vidro/
 │   ├── FundoVivo.cs       o que está atrás da barra, ao vivo
 │   ├── Barra.hlsl         o shader do vidro da barra
@@ -105,7 +112,7 @@ Aro/
 └── Interface/
     ├── AnelVisual.cs      o anel de vidro (ícones, bolha líquida, texto do centro)
     ├── JanelaAnel*.cs     a janela do anel (núcleo, seleção, pré-visualizações, barra, pesquisa, extras)
-    └── JanelaDefinicoes   a janela de definições (páginas Aparência, Atalho, Comportamento, Barra de tarefas, Sobre)
+    └── JanelaDefinicoes   a janela de definições (páginas Aparência, Atalho, Comportamento, Barra de tarefas, Fundo animado, Sobre)
 ```
 
 As ideias principais:
@@ -118,10 +125,13 @@ As ideias principais:
 6. **A barra de tarefas** fotografa só a tira do ecrã que tem por trás, até 30 vezes por segundo quando há movimento e 4 quando está tudo parado. Para não se ver a si própria no vidro, pede ao Windows para ficar fora das capturas de ecrã.
 7. **A barra do Windows** é só escondida. Volta quando se desliga a do Aro, quando se sai ou quando a sessão termina. Um segundo `Aro.exe`, parado, fica à espera: se o Aro falhar ou for fechado à força, é ele que a repõe.
 8. **As atualizações**: cada mudança na branch `main` é compilada pelo GitHub e publicada em Releases, "atual", com um `versao.txt` (número e SHA-256). O Aro lê esse ficheiro 30 segundos depois de abrir e de 6 em 6 horas. A versão antiga só se vai embora depois de a nova dizer que abriu.
+9. **O fundo animado** é uma janela do Aro posta dentro da área de trabalho, entre o papel de parede e os ícones. O papel de parede do Windows nunca é mudado: ao desligar, volta logo. Ao fim de um minuto em pausa, o vídeo sai da memória. Os vídeos do Aro estão na pasta `Fundos` e em Releases, "fundos": o Aro descarrega o de 4K ou o de 1080p, conforme o ecrã.
+10. **Antes de publicar**, o GitHub abre o Aro num Windows a sério e confirma que o fundo toca (`.github/testar.ps1`). Se falhar, essa versão não sai.
 
 ## Ficheiros do utilizador
 
 - Definições: `%APPDATA%\Aro\definicoes.json`
+- Vídeos do fundo: `%LOCALAPPDATA%\Aro\fundos`
 - Registo de erros: `%LOCALAPPDATA%\Aro\registo.txt` (há um botão "Abrir o registo" na personalização)
 
 Se algo correr mal, o registo diz o que foi.
@@ -134,5 +144,6 @@ Se algo correr mal, o registo diz o que foi.
 - Uma janela que já estava minimizada antes de o Aro abrir ainda não tem imagem guardada: mostra o ícone até a voltares a usar.
 - Se a placa gráfica não suportar o shader (ou estiveres numa área de trabalho remota), o Aro usa um vidro mais simples.
 - A barra de tarefas do Aro não aparece em capturas de ecrã nem em gravações, e só existe no monitor principal.
+- O fundo animado abre os vídeos que o Windows sabe abrir. MP4 (H.264) funciona sempre; alguns MKV, WebM e HEVC precisam de uma extensão da Microsoft Store.
 - A barra de tarefas não mostra o idioma do teclado (Win + Espaço continua a trocá-lo).
 - As apps da Microsoft Store fixadas na barra do Windows não são copiadas para a do Aro: fixa-as com o botão direito.

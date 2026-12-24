@@ -38,6 +38,19 @@ jobs:
           name: Aro
           path: publicar/Aro.exe
 
+      # Abre o Aro neste Windows e confirma que o fundo animado toca. Se falhar, nada e publicado.
+      - name: Testar
+        shell: pwsh
+        run: .github/testar.ps1
+
+      - name: Guardar as fotos do teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: teste
+          path: teste
+          if-no-files-found: ignore
+
       # Poe o Aro.exe na pagina "Releases" do repositorio (download direto)
       - name: Publicar em Releases (versao de teste)
         shell: bash
@@ -48,6 +61,24 @@ jobs:
           gh release create teste publicar/Aro.exe --prerelease --target "${{ github.sha }}" \
             --title "Aro (versao de teste)" \
             --notes "Compilado automaticamente a partir de ${{ github.ref_name }} (${{ github.sha }}). Descarrega o Aro.exe e abre. Nao precisa de instalar nada (usa o .NET Framework 4.8, que ja vem com o Windows 10 e 11)."
+
+      # Os videos do fundo animado (pasta Fundos). O Aro descarrega-os da primeira vez (ver FundoAnimado.cs).
+      # Vao antes do Aro.exe, para nunca sair uma versao sem o video dela.
+      - name: Publicar os fundos
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view fundos > /dev/null 2>&1 || gh release create fundos --prerelease --title "Fundos animados" \
+            --notes "Os videos que o Aro poe na area de trabalho. O Aro descarrega-os sozinho."
+          la=$(gh release view fundos --json assets --jq '.assets[].name')
+          for f in Fundos/*.mp4; do
+            if ! grep -qx "$(basename "$f")" <<< "$la"; then
+              gh release upload fundos "$f"
+            fi
+          done
 
       # A versao que o Aro vai buscar para se atualizar sozinho (ver Atualizador.cs).
       # So a branch main chega aos PCs.

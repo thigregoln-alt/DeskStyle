@@ -88,6 +88,11 @@ namespace Aro
         [DataMember] public List<AppFixada> AppsBarra { get; set; } = new List<AppFixada>();
         [DataMember] public bool AppsBarraCopiadas { get; set; } = false;
 
+        // Video na area de trabalho, atras dos icones
+        [DataMember] public bool FundoAnimado { get; set; } = true;
+        // caminho do video ("" = o buraco negro do Aro)
+        [DataMember] public string FundoVideo { get; set; } = "";
+
 
 
 
@@ -167,6 +172,8 @@ namespace Aro
             BarraMedia = padrao.BarraMedia;
             AppsBarra = new List<AppFixada>();
             AppsBarraCopiadas = false;
+            FundoAnimado = padrao.FundoAnimado;
+            FundoVideo = padrao.FundoVideo;
         }
 
         // Garante que nenhum valor esta fora dos limites (ex.: alguem mexeu no json a mao)

@@ -24,6 +24,7 @@ namespace Aro
         private const uint ItemSair = 4;
         private const uint ItemBarra = 5;
         private const uint ItemAtualizar = 6;
+        private const uint ItemFundo = 7;
 
         private HwndSource janela;
         private IntPtr hIcone = IntPtr.Zero;
@@ -147,6 +148,7 @@ namespace Aro
                 Win32.AppendMenu(menu, Win32.MF_STRING, new UIntPtr(ItemAbrir), "Abrir o Aro\t" + AtalhoTeclado.NomeAtalho());
                 Win32.AppendMenu(menu, Win32.MF_STRING, new UIntPtr(ItemPersonalizar), "Definições");
                 Win32.AppendMenu(menu, Win32.MF_STRING | (Definicoes.Atual.BarraTarefas ? Win32.MF_CHECKED : 0), new UIntPtr(ItemBarra), "Barra de tarefas do Aro");
+                Win32.AppendMenu(menu, Win32.MF_STRING | (Definicoes.Atual.FundoAnimado ? Win32.MF_CHECKED : 0), new UIntPtr(ItemFundo), "Fundo animado");
                 Win32.AppendMenu(menu, Win32.MF_STRING, new UIntPtr(ItemRegisto), "Abrir a pasta do registo");
                 if (Atualizador.Pronta != null)
                 {
@@ -174,6 +176,10 @@ namespace Aro
                 else if (escolha == ItemBarra)
                 {
                     App.MudarBarra(Definicoes.Atual.BarraTarefas == false);
+                }
+                else if (escolha == ItemFundo)
+                {
+                    App.MudarFundo(Definicoes.Atual.FundoAnimado == false);
                 }
                 else if (escolha == ItemRegisto)
                 {

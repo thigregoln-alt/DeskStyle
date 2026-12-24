@@ -9,6 +9,8 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Microsoft.Win32;
+using Aro.Fundo;
 using Aro.Janelas;
 using Aro.Nativo;
 using Aro.Teclado;
@@ -17,7 +19,7 @@ using Aro.Vidro;
 namespace Aro.Interface
 {
     // Janela de definicoes do Aro.
-    // A esquerda escolhe-se a pagina (Aparencia, Atalho, Comportamento, Sobre).
+    // A esquerda escolhe-se a pagina (Aparencia, Atalho, Comportamento, Barra de tarefas, Fundo animado, Sobre).
     // Na pagina Aparencia ha um anel a funcionar a serio por cima do teu papel de parede,
     // que muda logo quando mexes nas opcoes. Cada mudanca aplica-se logo e fica guardada.
     public partial class JanelaDefinicoes : Window
@@ -70,6 +72,7 @@ namespace Aro.Interface
             {
                 App.EcraAtivoMudou -= aoMudarEcra;
                 Atualizador.Mudou -= AtualizarVersao;
+                FundoAnimado.Mudou -= AtualizarFundo;
                 PararDesenho();
             };
             this.IsVisibleChanged += (o, e) => AtualizarDesenho();
@@ -95,6 +98,8 @@ namespace Aro.Interface
             LigarEventos();
             AtualizarVersao();
             Atualizador.Mudou += AtualizarVersao;
+            AtualizarFundo();
+            FundoAnimado.Mudou += AtualizarFundo;
         }
 
         // Barra de titulo escura e, no Windows 11, fundo "Mica"
@@ -128,7 +133,7 @@ namespace Aro.Interface
 
         private void MostrarPagina(ScrollViewer pagina)
         {
-            ScrollViewer[] todas = { paginaAparencia, paginaAtalho, paginaComportamento, paginaBarra, paginaSobre };
+            ScrollViewer[] todas = { paginaAparencia, paginaAtalho, paginaComportamento, paginaBarra, paginaFundo, paginaSobre };
             foreach (ScrollViewer p in todas)
             {
                 p.Visibility = p == pagina ? Visibility.Visible : Visibility.Collapsed;
@@ -206,6 +211,10 @@ namespace Aro.Interface
             checkBarraEsconder.IsChecked = d.BarraEsconder;
             checkBarraMedia.IsChecked = d.BarraMedia;
 
+            checkFundo.IsChecked = d.FundoAnimado;
+            fundoBuraco.IsChecked = string.IsNullOrEmpty(d.FundoVideo);
+            fundoMeu.IsChecked = string.IsNullOrEmpty(d.FundoVideo) == false;
+
             if (EfeitoVidro.Disponivel == false)
             {
                 textoEstadoVidro.Text = "A placa gráfica não suporta o efeito completo: está a ser usado um vidro simples. Vê o registo para saber porquê.";
@@ -244,6 +253,7 @@ namespace Aro.Interface
             valorAtraso.Opacity = d.AtalhoComAlt == false ? 1 : 0.35;
             checkBarraEsconder.IsEnabled = d.BarraTarefas;
             checkBarraMedia.IsEnabled = d.BarraTarefas;
+            textoFundoMeu.Text = string.IsNullOrEmpty(d.FundoVideo) ? "Escolher um vídeo..." : Path.GetFileName(d.FundoVideo);
         }
 
         private void LigarEventos()
@@ -252,6 +262,7 @@ namespace Aro.Interface
             navAtalho.Checked += (o, e) => MostrarPagina(paginaAtalho);
             navComportamento.Checked += (o, e) => MostrarPagina(paginaComportamento);
             navBarra.Checked += (o, e) => MostrarPagina(paginaBarra);
+            navFundo.Checked += (o, e) => MostrarPagina(paginaFundo);
             navSobre.Checked += (o, e) => MostrarPagina(paginaSobre);
 
             sliderTamanho.ValueChanged += (o, e) => Mudar(() => Definicoes.Atual.Tamanho = Math.Round(sliderTamanho.Value, 2), true);
@@ -283,6 +294,11 @@ namespace Aro.Interface
             checkBarra.Click += (o, e) => Mudar(() => Definicoes.Atual.BarraTarefas = checkBarra.IsChecked == true, false);
             checkBarraEsconder.Click += (o, e) => Mudar(() => Definicoes.Atual.BarraEsconder = checkBarraEsconder.IsChecked == true, false);
             checkBarraMedia.Click += (o, e) => Mudar(() => Definicoes.Atual.BarraMedia = checkBarraMedia.IsChecked == true, false);
+
+            checkFundo.Click += (o, e) => Mudar(() => Definicoes.Atual.FundoAnimado = checkFundo.IsChecked == true, false);
+            fundoBuraco.Click += (o, e) => MudarFundo("");
+            fundoMeu.Click += (o, e) => EscolherVideo();
+            botaoFundoTentar.Click += (o, e) => FundoAnimado.Recomecar();
 
             checkAtualizar.Click += (o, e) =>
             {
@@ -318,6 +334,38 @@ namespace Aro.Interface
             textoAtualizar.Text = Atualizador.Estado;
             botaoAtualizar.Content = Atualizador.Pronta != null ? "Atualizar agora" : "Procurar";
             botaoAtualizar.IsEnabled = Atualizador.AProcurar == false;
+        }
+
+        // Linha "Estado" da pagina Fundo animado
+        private void AtualizarFundo()
+        {
+            textoFundo.Text = FundoAnimado.Estado;
+            botaoFundoTentar.Visibility = FundoAnimado.PodeTentar ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void EscolherVideo()
+        {
+            OpenFileDialog d = new OpenFileDialog();
+            d.Title = "Escolher o vídeo do fundo";
+            d.Filter = "Vídeos|*.mp4;*.m4v;*.mov;*.mkv;*.webm;*.wmv;*.avi|Todos os ficheiros|*.*";
+            if (d.ShowDialog(this) == true)
+            {
+                MudarFundo(d.FileName);
+            }
+            else
+            {
+                // cancelou: fica o que estava
+                CarregarValores();
+            }
+        }
+
+        // Escolher um video tambem liga o fundo
+        private void MudarFundo(string video)
+        {
+            Definicoes.Atual.FundoVideo = video;
+            Definicoes.Atual.FundoAnimado = true;
+            Definicoes.AvisarMudanca();
+            CarregarValores();
         }
 
         private void Mudar(Action mudanca, bool reconstruir)
@@ -477,6 +525,13 @@ namespace Aro.Interface
         {
             try
             {
+                // com o buraco negro ligado, e ele que se ve na area de trabalho
+                if (Definicoes.Atual.FundoAnimado == true && string.IsNullOrEmpty(Definicoes.Atual.FundoVideo) == true)
+                {
+                    BitmapImage buraco = new BitmapImage(new Uri("pack://application:,,,/Recursos/buraco-negro.jpg"));
+                    buraco.Freeze();
+                    return buraco;
+                }
                 StringBuilder sb = new StringBuilder(1024);
                 if (Win32.SystemParametersInfo(Win32.SPI_GETDESKWALLPAPER, (uint)sb.Capacity, sb, 0) == true)
                 {
